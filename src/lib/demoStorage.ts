@@ -52,3 +52,15 @@ export function atualizarStatusDemo(id: string, status: StatusChamado) {
 
   return atualizado;
 }
+
+export function excluirChamadoDemo(id: string) {
+  if (!isBrowser()) return false;
+
+  const chamados = lerChamadosDemo();
+  const existe = chamados.some((chamado) => chamado.id === id);
+
+  if (!existe) return false;
+
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(chamados.filter((chamado) => chamado.id !== id)));
+  return true;
+}

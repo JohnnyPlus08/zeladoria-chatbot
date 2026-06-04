@@ -268,6 +268,28 @@ export async function atualizarStatus(id: string, status: StatusChamado) {
   return chamado;
 }
 
+export async function excluirChamado(id: string) {
+  const supabase = getSupabaseAdmin();
+
+  if (!supabase) {
+    const chamados = store.__zelacityChamados ?? [];
+    const existe = chamados.some((item) => item.id === id);
+
+    if (!existe) {
+      throw new Error("Chamado não encontrado.");
+    }
+
+    store.__zelacityChamados = chamados.filter((item) => item.id !== id);
+    return;
+  }
+
+  const { error } = await supabase.from("chamados").delete().eq("id", id);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}
+
 async function tentarNotificarStatus(chamado: ChamadoResumo) {
   try {
     await notificarStatus(chamado);

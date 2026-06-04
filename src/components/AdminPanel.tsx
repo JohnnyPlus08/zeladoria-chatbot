@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { ChamadoResumo, StatusChamado } from "@/lib/data";
-import { atualizarStatusDemo, mesclarChamadosDemo } from "@/lib/demoStorage";
+import { atualizarStatusDemo, excluirChamadoDemo, mesclarChamadosDemo } from "@/lib/demoStorage";
 
 const statusLabels: Record<StatusChamado, string> = {
   aberto: "Aberto",
@@ -51,6 +51,7 @@ export default function AdminPanel() {
   const [statusFiltro, setStatusFiltro] = useState<StatusChamado | "todos">("todos");
   const [selecionado, setSelecionado] = useState<ChamadoResumo | null>(null);
   const [atualizandoId, setAtualizandoId] = useState("");
+  const [excluindoId, setExcluindoId] = useState("");
   const [autenticado, setAutenticado] = useState<boolean | null>(null);
 
   const chamadosFiltrados = useMemo(() => {
@@ -176,6 +177,43 @@ export default function AdminPanel() {
       setErro(error instanceof Error ? error.message : "Erro ao alterar status.");
     } finally {
       setAtualizandoId("");
+    }
+  }
+
+  async function excluirChamado(id: string) {
+    const chamado = chamados.find((item) => item.id === id);
+    const confirmado = window.confirm(
+      `Excluir o chamado ${chamado?.protocolo ?? ""}? Essa ação não pode ser desfeita.`,
+    );
+
+    if (!confirmado) return;
+
+    setExcluindoId(id);
+    setErro("");
+
+    try {
+      const response = await fetch("/api/chamados", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        const excluiuDemo = excluirChamadoDemo(id);
+
+        if (!excluiuDemo) {
+          throw new Error(data.error || "Erro ao excluir chamado.");
+        }
+      }
+
+      excluirChamadoDemo(id);
+      setChamados((prev) => prev.filter((item) => item.id !== id));
+      setSelecionado((prev) => (prev?.id === id ? null : prev));
+    } catch (error) {
+      setErro(error instanceof Error ? error.message : "Erro ao excluir chamado.");
+    } finally {
+      setExcluindoId("");
     }
   }
 
@@ -563,7 +601,7 @@ export default function AdminPanel() {
                   <span className="mb-2 block text-xs uppercase text-slate-500">Atualizar status</span>
                   <select
                     value={selecionado.status}
-                    disabled={atualizandoId === selecionado.id}
+                    disabled={atualizandoId === selecionado.id || excluindoId === selecionado.id}
                     onChange={(event) => alterarStatus(selecionado.id, event.target.value as StatusChamado)}
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
                   >
@@ -572,6 +610,21 @@ export default function AdminPanel() {
                     <option value="resolvido">Resolvido</option>
                   </select>
                 </label>
+
+                <div className="rounded-lg border border-red-100 bg-red-50 p-3">
+                  <p className="text-xs font-semibold uppercase text-red-700">Excluir chamado</p>
+                  <p className="mt-1 text-xs leading-5 text-red-700">
+                    Remove este chamado do painel administrativo e do banco de dados.
+                  </p>
+                  <button
+                    type="button"
+                    disabled={excluindoId === selecionado.id || atualizandoId === selecionado.id}
+                    onClick={() => excluirChamado(selecionado.id)}
+                    className="mt-3 w-full rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {excluindoId === selecionado.id ? "Excluindo..." : "Excluir chamado"}
+                  </button>
+                </div>
 
                 <p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
                   Ao alterar o status, a API dispara notificação via WhatsApp quando Twilio estiver configurado. Em modo demo, a notificação aparece no log do servidor.

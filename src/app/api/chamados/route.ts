@@ -1,6 +1,7 @@
 import {
   atualizarStatus,
   criarChamado,
+  excluirChamado,
   listarChamados,
   type CategoriaProblema,
   type StatusChamado,
@@ -126,6 +127,29 @@ export async function PATCH(request: Request) {
   } catch (error) {
     return Response.json(
       { error: error instanceof Error ? error.message : "Erro ao atualizar chamado." },
+      { status: 500 },
+    );
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    if (!(await adminAutenticado())) {
+      return Response.json({ error: "Não autorizado." }, { status: 401 });
+    }
+
+    const { id } = (await request.json()) as { id?: string };
+
+    if (!id) {
+      return Response.json({ error: "ID do chamado é obrigatório." }, { status: 400 });
+    }
+
+    await excluirChamado(id);
+
+    return Response.json({ ok: true });
+  } catch (error) {
+    return Response.json(
+      { error: error instanceof Error ? error.message : "Erro ao excluir chamado." },
       { status: 500 },
     );
   }
