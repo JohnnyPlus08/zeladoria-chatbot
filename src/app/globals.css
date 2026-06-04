@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7fbff;
+  --foreground: #102033;
+  --brand-ink: #06324a;
+  --brand-sky: #12a8df;
+  --brand-cyan: #69d8f4;
+  --brand-green: #27c28a;
+  --brand-sun: #ffd166;
+  --brand-coral: #f25f5c;
+  --brand-paper: #f7fbff;
 }
 
 @theme inline {
@@ -12,15 +19,76 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--brand-sun);
+  color: var(--brand-ink);
+}
+
+.brand-surface {
+  background:
+    linear-gradient(135deg, rgba(18, 168, 223, 0.16), transparent 34%),
+    linear-gradient(180deg, #f7fbff 0%, #e9f8ff 100%);
+}
+
+.brand-mark {
+  position: relative;
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, var(--brand-sky), var(--brand-green));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32), 0 12px 26px rgba(6, 50, 74, 0.18);
+}
+
+.brand-mark__grid {
+  position: absolute;
+  inset: 0.45rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.52);
+  border-right: 2px solid rgba(255, 255, 255, 0.42);
+}
+
+.brand-mark__grid::before,
+.brand-mark__grid::after {
+  position: absolute;
+  left: -0.2rem;
+  right: -0.2rem;
+  height: 2px;
+  content: "";
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.brand-mark__grid::before {
+  top: 0.42rem;
+}
+
+.brand-mark__grid::after {
+  bottom: 0.42rem;
+}
+
+.brand-mark__pin {
+  position: relative;
+  width: 0.68rem;
+  height: 0.68rem;
+  border: 2px solid white;
+  border-radius: 999px 999px 999px 0;
+  background: var(--brand-coral);
+  transform: rotate(-45deg);
+  box-shadow: 0 0 0 4px rgba(242, 95, 92, 0.2);
+}
+
+.city-grid {
+  background-image:
+    linear-gradient(rgba(105, 216, 244, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(105, 216, 244, 0.14) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
 }
