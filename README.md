@@ -183,24 +183,6 @@ npm run start
 npm run lint
 ```
 
-## Deploy
+## Desenvolvedor
 
-Sugestão: Vercel.
-
-1. Suba o projeto para um repositório GitHub.
-2. Importe o repositório na Vercel.
-3. Configure as mesmas variáveis do `.env.local` em `Project Settings > Environment Variables`.
-4. Rode o deploy.
-5. Teste chatbot, Supabase, login admin, alteração de status e notificação.
-
-## Checklist De Entrega
-
-- Chatbot registra chamados
-- Supabase salva usuários e chamados
-- Storage salva imagens
-- Painel admin lista e altera status
-- Dashboard mostra estatísticas
-- Morador acompanha seus chamados
-- Twilio envia notificação ao alterar status
-- Build passa com `npm run build`
-- README contém instruções de execução
+Johnny da Silva Franco de Lima
