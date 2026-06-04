@@ -248,7 +248,7 @@ export async function atualizarStatus(id: string, status: StatusChamado) {
 
     chamado.status = status;
     chamado.updated_at = agora;
-    await notificarStatus(chamado);
+    await tentarNotificarStatus(chamado);
     return chamado;
   }
 
@@ -264,8 +264,20 @@ export async function atualizarStatus(id: string, status: StatusChamado) {
   }
 
   const chamado = mapearChamado(data);
-  await notificarStatus(chamado);
+  await tentarNotificarStatus(chamado);
   return chamado;
+}
+
+async function tentarNotificarStatus(chamado: ChamadoResumo) {
+  try {
+    await notificarStatus(chamado);
+  } catch (error) {
+    console.warn(
+      error instanceof Error
+        ? `Falha ao enviar notificação do chamado ${chamado.protocolo}: ${error.message}`
+        : `Falha ao enviar notificação do chamado ${chamado.protocolo}.`,
+    );
+  }
 }
 
 async function notificarStatus(chamado: ChamadoResumo) {
@@ -310,5 +322,8 @@ function formatarWhatsApp(telefone: string) {
 }
 
 function formatarRemetenteWhatsApp(valor: string) {
-  return valor.startsWith("whatsapp:") ? valor : `whatsapp:${valor}`;
+  const primeiroNumero = valor.match(/(?:whatsapp:)?\+?\d{10,15}/)?.[0];
+  const numero = primeiroNumero ?? valor.trim().split(/\s+/)[0] ?? "";
+
+  return numero.startsWith("whatsapp:") ? numero : `whatsapp:${numero}`;
 }
