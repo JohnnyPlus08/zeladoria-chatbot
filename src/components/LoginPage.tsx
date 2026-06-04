@@ -99,7 +99,7 @@ export default function LoginPage() {
 
           {tipoSessao && (
             <div className="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
-              <p className="font-semibold">Voce ja esta logado.</p>
+              <p className="font-semibold">Você já está logado.</p>
               <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                 <Link
                   href={tipoSessao === "admin" ? "/admin" : "/morador"}

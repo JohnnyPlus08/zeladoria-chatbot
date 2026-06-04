@@ -289,17 +289,17 @@ Obrigado por ajudar a melhorar a cidade!`,
   function perguntarCampoParaCorrigir() {
     setEtapa("escolher_correcao");
     const opcoes = moradorLogado
-      ? "**email**, **descriÃ§Ã£o**, **localizaÃ§Ã£o**, **foto** ou **tudo**"
-      : "**nome**, **telefone**, **email**, **descriÃ§Ã£o**, **localizaÃ§Ã£o**, **foto** ou **tudo**";
+      ? "**e-mail**, **descrição**, **localização**, **foto** ou **tudo**"
+      : "**nome**, **telefone**, **e-mail**, **descrição**, **localização**, **foto** ou **tudo**";
     adicionarMensagem(
       `O que você deseja corrigir?
 
 Digite uma opção:
-**nome**, **telefone**, **email**, **descrição**, **localização**, **foto** ou **tudo**.`,
+**nome**, **telefone**, **e-mail**, **descrição**, **localização**, **foto** ou **tudo**.`,
       "bot",
     );
     if (moradorLogado) {
-      adicionarMensagem(`Como voce ja esta logado, altere apenas: ${opcoes}.`, "bot");
+      adicionarMensagem(`Como você já está logado, altere apenas: ${opcoes}.`, "bot");
     }
   }
 
@@ -448,7 +448,7 @@ Agora vamos registrar a **localização**. Você pode usar o botão de localiza�
 
       if (moradorLogado && ["nome", "telefone", "tel"].includes(normalizada)) {
         adicionarMensagem(
-          "Seu nome e telefone vieram do login. Para este novo chamado, corrija apenas email, descriÃ§Ã£o, localizaÃ§Ã£o, foto ou use **tudo** para refazer o chamado.",
+          "Seu nome e telefone vieram do login. Para este novo chamado, corrija apenas e-mail, descrição, localização, foto ou use **tudo** para refazer o chamado.",
           "bot",
         );
         return;
@@ -518,7 +518,7 @@ Agora vamos registrar a **localização**. Você pode usar o botão de localiza�
         return;
       }
 
-      adicionarMensagem("Não entendi. Digite: **nome**, **telefone**, **email**, **descrição**, **localização**, **foto** ou **tudo**.", "bot");
+      adicionarMensagem("Não entendi. Digite: **nome**, **telefone**, **e-mail**, **descrição**, **localização**, **foto** ou **tudo**.", "bot");
       return;
     }
 

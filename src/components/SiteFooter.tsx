@@ -20,7 +20,7 @@ export default function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-slate-950">Navegacao</p>
+          <p className="text-sm font-semibold text-slate-950">Navegação</p>
           <div className="mt-2 flex flex-col gap-2 text-sm">
             <Link href="/chatbot" className="hover:text-sky-700">
               Registrar chamado
@@ -32,7 +32,7 @@ export default function SiteFooter() {
               Painel do morador
             </Link>
             <Link href="/documentacao" className="hover:text-sky-700">
-              Documentacao
+              Documentação
             </Link>
           </div>
         </div>

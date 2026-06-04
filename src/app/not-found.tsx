@@ -3,8 +3,8 @@ import BrandMark from "@/components/BrandMark";
 
 const atalhos = [
   { href: "/chatbot", label: "Registrar chamado", description: "Abrir o atendimento digital." },
-  { href: "/login", label: "Entrar no painel", description: "Acessar morador ou administracao." },
-  { href: "/documentacao", label: "Ver documentacao", description: "Entender o fluxo do projeto." },
+  { href: "/login", label: "Entrar no painel", description: "Acessar morador ou administração." },
+  { href: "/documentacao", label: "Ver documentação", description: "Entender o fluxo do projeto." },
 ];
 
 export default function NotFound() {
@@ -18,20 +18,20 @@ export default function NotFound() {
           href="/"
           className="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold text-cyan-50 transition hover:bg-white/10"
         >
-          Inicio
+          Início
         </Link>
       </header>
 
       <section className="relative z-10 mx-auto grid min-h-[calc(100vh-92px)] max-w-6xl items-center gap-10 px-4 py-10 lg:grid-cols-[1fr_420px]">
         <div>
           <p className="inline-flex rounded-lg border border-cyan-200/25 bg-white/10 px-3 py-1 text-sm font-semibold text-cyan-50">
-            Rota nao encontrada
+            Rota não encontrada
           </p>
           <h1 className="mt-5 max-w-3xl text-5xl font-black leading-none md:text-7xl">
             Este chamado caiu em uma rua sem placa.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-cyan-50/85">
-            O endereco que voce tentou abrir nao existe aqui. Mas a central esta online e pronta para te levar de
+            O endereço que você tentou abrir não existe aqui. Mas a central está online e pronta para te levar de
             volta ao caminho certo.
           </p>
 

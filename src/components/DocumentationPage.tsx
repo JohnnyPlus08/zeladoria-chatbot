@@ -30,8 +30,8 @@ const checklist = [
   ["Admin visualiza e altera status", true],
   ["WhatsApp envia notificação ao alterar status", true],
   ["Build e lint sem erros", true],
-  ["Deploy online", false],
-  ["GitHub público", false],
+  ["Deploy online", true],
+  ["GitHub público", true],
 ];
 
 export default function DocumentationPage() {

@@ -117,7 +117,7 @@ export async function PATCH(request: Request) {
     };
 
     if (!id || !status || !statusValidos.includes(status)) {
-      return Response.json({ error: "Status invalido." }, { status: 400 });
+      return Response.json({ error: "Status inválido." }, { status: 400 });
     }
 
     const chamado = await atualizarStatus(id, status);
